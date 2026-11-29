@@ -4,6 +4,11 @@ Record locally: the full commit under test, model/architecture, macOS version,
 Python/Homebrew versions, selected groups/modules and each step's outcome.
 Do not publish account names, email addresses, tokens, full logs or private settings.
 
+## Checklist template
+
+Use this template for each acceptance run. The release acceptance record below
+is the owner's attestation; unchecked template items are not a pending release gate.
+
 - [ ] Confirm macOS 15+ and a native terminal; check Intel behavior if applicable.
 - [ ] Review bootstrap, install prerequisites and confirm PATH in a new window.
 - [ ] Test TUI arrows/Space, cancellation without new files and explicit saving.
@@ -22,7 +27,17 @@ Do not publish account names, email addresses, tokens, full logs or private sett
 - [ ] If using Finder preferences, confirm values and test restoring one key.
 - [ ] Test profile restoration from the manifest; preserve subsequent changes.
 - [ ] Confirm updating the checkout does not alter deployed profiles or reset local JSON.
-- [ ] Wait for all three CI platforms and PR review before merging into `develop`.
+- [ ] Wait for all three CI platforms and PR review before merging the release into `main`.
 
-Physical Mac acceptance: **pending** at initial creation. No software installation
-or preference changes have been performed on the user's Mac.
+## v2026.11.1 acceptance record
+
+Physical Mac acceptance: **confirmed by the repository owner** on 2026-11-29
+for the implementation at `44fc3d9768fade822fa37540df77d30f140e6e3c`, promoted
+from `develop` in PR #2. The owner confirmed completing acceptance on a real Mac.
+Subsequent release-preparation edits are documentation-only.
+
+This is user-reported acceptance, not an agent-observed Mac test. Hardware,
+software versions, selected optional modules and individual step results were
+not supplied and are not inferred. Detailed evidence was not supplied; record
+any supporting evidence locally. This attestation does not establish acceptance on both CPU architectures
+or every optional package/runtime. Automated CI is separate evidence.
