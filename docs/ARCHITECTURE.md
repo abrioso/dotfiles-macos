@@ -29,7 +29,8 @@ remains the user's shell. This avoids requiring PowerShell to prepare a Mac.
 
 ## Components
 
-- `setup-scripts/lib/config.py`: strict parsing, dependencies and Brewfile generation.
+- `setup-scripts/lib/config.py`: strict parsing, dependencies, shared package selection
+  (including optional browser cask overrides) and Brewfile generation.
 - `setup-scripts/lib/tui.py`: in-memory selection; writes only when S is pressed.
 - `setup-scripts/lib/deployment.py`: independent copies, markers and backups.
 - `setup-scripts/lib/modules.py`: file and preference preparation.

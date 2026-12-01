@@ -736,6 +736,14 @@ class CLITests(Sandbox):
         saved = json.loads((self.checkout / "dotfiles-configurations/config.json").read_text())
         self.assertNotIn("base", saved["package_groups"])
         self.assertIn("terminal", saved["package_groups"])
+        # The browser preset remains a category, with individually editable children.
+        terminal(b"jjjj jj ps")  # All browsers, then clear Edge, preview and save.
+        saved = json.loads((self.checkout / "dotfiles-configurations/config.json").read_text())
+        self.assertEqual(saved["browser_selection"], ["google-chrome", "firefox"])
+        plan = self.invoke("setup", "--plan", "--json")
+        self.assertEqual(plan.returncode, 0, plan.stderr)
+        self.assertIn("firefox", json.loads(plan.stdout)["packages"]["casks"])
+        self.assertNotIn("microsoft-edge", json.loads(plan.stdout)["packages"]["casks"])
 
     def git(self, directory, *arguments):
         value = subprocess.run(["git", "-C", str(directory), *arguments], capture_output=True, text=True)
