@@ -12,6 +12,11 @@ is the owner's attestation; unchecked template items are not a pending release g
 - [ ] Confirm macOS 15+ and a native terminal; check Intel behavior if applicable.
 - [ ] Review bootstrap, install prerequisites and confirm PATH in a new window.
 - [ ] Test TUI arrows/Space, cancellation without new files and explicit saving.
+- [ ] Test browser individual toggles, partial/all/clear preset, installed/requested
+  distinction and P preview; compare saved JSON and CLI plan. Deselect an installed
+  browser and confirm setup leaves it installed. Test missing Homebrew/query failure
+  as unknown status. This feature needs a new Mac acceptance run; the historical
+  acceptance record below does not cover it.
 - [ ] Enter Git identity only in local JSON; confirm `git status` ignores it.
 - [ ] Back up profiles and settings before the first apply.
 - [ ] Run text/JSON plans and confirm no changes, elevation or downloads.

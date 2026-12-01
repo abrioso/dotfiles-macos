@@ -61,6 +61,57 @@ tracked profiles. Homebrew/GitHub/Microsoft/Tailscale credentials, SSH keys,
 OneDrive authentication and rclone profiles are managed outside the repository.
 The `data` group only installs rclone; it does not copy, sync or delete data.
 
+## Browser selection
+
+Browsers are the first category with individual package choices; all other
+categories keep their group toggles. In `configure.sh`, the `browsers` row is a
+preset: Space selects all when empty/partial and clears all when fully selected.
+Its child rows toggle Chrome, Edge and Firefox individually. With the cursor on
+that category or a browser, **A** selects all and **C** clears all. `[x]` means
+requested, `[ ]` means not requested and `[-]` marks a partial browser preset.
+
+Installed status is separate from the requested checkbox. On macOS, configure
+queries local Homebrew receipts once, without updating Homebrew. Missing
+Homebrew, failed queries and non-macOS hosts show **state unknown**, never
+"not installed". Applications installed outside Homebrew cannot be detected by
+this receipt check. Status is a snapshot; setup verifies receipts again after
+installation.
+
+Press **P** for a scrollable preview of the in-memory selection: requested
+packages already installed, missing packages planned for installation (or unknown
+state), and modules to apply. Press P again to return. S saves; Q/Esc cancels
+from either view. Preview/save never installs or uninstalls anything.
+`setup.sh --plan [--json]` remains an intent-only preview with no live probes.
+
+For non-interactive use, initialize with `configure.sh --defaults`, then add the
+optional `browser_selection` key to the local `config.json`. For example, these
+fields request only Firefox, alongside the unchanged default categories:
+
+```json
+{
+  "package_groups": ["base", "terminal", "dev"],
+  "browser_selection": ["firefox"]
+}
+```
+
+This is a fragment: retain the other required keys in your configuration.
+The list must contain unique cask tokens from the local catalog's `browsers`
+category. `[]` explicitly requests no browser casks. Omitting the key retains
+legacy behavior: selecting the `browsers` group requests all its packages;
+otherwise no browsers are requested. The shared template intentionally omits
+this optional key so existing defaults remain unchanged.
+
+When present, `browser_selection` replaces only the casks contributed by the
+`browsers` group, even if that group is not selected. Custom formulae in a
+selected `browsers` group and packages requested by other groups are unaffected.
+An explicit list is not automatically expanded when the catalog gains browsers;
+remove stale tokens if you remove them from the local catalog. `--defaults`
+preserves explicit choices. No schema-version change or new CLI flag is needed.
+
+Both TUI and CLI feed the same package resolver, generated Brewfile and existing
+`brew bundle install --no-upgrade` path; verification checks the same selection.
+**Deselecting never uninstalls**, including browsers already present on the Mac.
+
 ## Profiles and Git
 
 Deployed files:

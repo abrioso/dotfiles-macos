@@ -64,10 +64,13 @@ def validate(config, catalog):
             if len(entries) != len(set(entries)):
                 raise ConfigError("Duplicate package in a group.")
     keys = {"schema_version", "package_groups", "modules", "git", "macos"}
-    if not isinstance(config, dict) or set(config) != keys:
+    if not isinstance(config, dict) or set(config) not in (keys, keys | {"browser_selection"}):
         raise ConfigError("Configuration must contain exactly: " + ", ".join(sorted(keys)))
     if type(config["schema_version"]) is not int or config["schema_version"] != 1:
         raise ConfigError("Unsupported schema_version; expected 1.")
+    if "browser_selection" in config:
+        selected_list(config["browser_selection"], catalog.get("browsers", {}).get("casks", []),
+                      "browser_selection")
     selected_list(config["package_groups"], catalog, "package_groups")
     selected_list(config["modules"], MODULES, "modules")
     groups = config["package_groups"]
@@ -114,9 +117,14 @@ def packages(config, catalog):
     result = {"formulae": [], "casks": []}
     for group in config["package_groups"]:
         for kind in result:
+            if group == "browsers" and kind == "casks" and "browser_selection" in config:
+                continue
             for token in catalog[group][kind]:
                 if token not in result[kind]:
                     result[kind].append(token)
+    for token in config.get("browser_selection", []):
+        if token not in result["casks"]:
+            result["casks"].append(token)
     return result
 
 

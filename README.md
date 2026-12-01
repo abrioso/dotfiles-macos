@@ -39,7 +39,11 @@ cd dotfiles-macos
 ```
 
 In the TUI, use **arrow keys**, **Space** to toggle, **S** to save and **Q/Esc**
-to cancel. Saving does not install software. Setup asks for confirmation;
+to cancel. Under browsers, choose individual apps or use **A** to select all and
+**C** to clear; **P** previews the draft. Installed status is separate from the
+requested checkboxes. See [browser selection](docs/CONFIGURATION.md#browser-selection)
+for JSON examples and receipt-check limits. Saving does not install software.
+Setup asks for confirmation;
 `--yes` skips only that confirmation. Do not run with sudo.
 
 With the Git module enabled, setup fills missing `user.name` and `user.email`

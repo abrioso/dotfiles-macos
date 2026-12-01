@@ -89,6 +89,30 @@ user's Mac, started runtimes or installed packages from the catalog.
 No release tag has been created. These tests do not establish compatibility with
 all macOS systems or replace review and acceptance of the published commit.
 
+## Browser selection validation
+
+- Added 14 browser-focused tests and extended the real pseudo-terminal test to
+  select the browser preset, deselect Edge, preview/save and compare the CLI plan.
+  Coverage includes legacy defaults, explicit empty choices, strict token validation,
+  shared TUI/CLI Bundle generation, receipt status, query failure, cancellation,
+  read-only planning, verification without the group flag, no uninstall and failed
+  browser-install preservation of existing profiles.
+- TDD began with an unsupported explicit selection failing validation, then passing
+  after implementation. TUI selection, preset controls, preview/status, configure
+  receipt plumbing and browser-only verification each had observed RED/GREEN runs.
+- Running the final 14 new tests against an archived unchanged base produced
+  **5 failures and 7 errors** (two existing-safety assertions also pass on the base).
+  All 14 pass with the change. No real package installation was performed.
+- Latest local `./tests/validate.sh` run collected **70 tests: 69 passed, one native
+  macOS test skipped**. Python 3.9 grammar, JSON and Bash/POSIX syntax checks passed.
+  The script then exited 127 at `zsh -n`: Zsh is absent from this hosted Linux
+  environment. ShellCheck and PowerShell checks were not run locally. No validation
+  tools were installed and no host preferences were changed.
+- Existing CI already discovers `test_*.py` through `./tests/validate.sh` on Linux,
+  Apple Silicon macOS and Intel macOS, with Zsh/ShellCheck and PowerShell parsing.
+  No workflow change was needed. This local commit has not been pushed; no CI
+  result for it or physical Mac acceptance is claimed.
+
 ## Technical sources consulted
 
 - [Homebrew: installation and platforms](https://docs.brew.sh/Installation)

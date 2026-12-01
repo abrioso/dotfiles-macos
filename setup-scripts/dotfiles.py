@@ -29,8 +29,14 @@ def configure(args):
             raise ConfigError("A terminal is required; use configure --defaults to initialize explicitly.")
         from lib.tui import choose
         import curses
+        installed = None
+        if platform.system() == "Darwin":
+            try:
+                installed = installed_packages(homebrew())
+            except ConfigError:
+                progress("Installed package state unavailable; selection remains editable")
         try:
-            config = choose(config, catalog)
+            config = choose(config, catalog, installed)
         except curses.error as exc:
             raise ConfigError("Terminal initialization failed; use a full terminal or configure --defaults.") from exc
         if config is None:
@@ -187,7 +193,7 @@ def verify(args):
                 except ConfigError:
                     status = "inconclusive"
                 record("git:" + key, status)
-    if config["package_groups"]:
+    if any(packages(config, catalog).values()):
         if args.check_packages and platform.system() == "Darwin":
             try:
                 installed = installed_packages(homebrew())
