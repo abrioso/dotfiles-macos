@@ -1,6 +1,6 @@
 # Initial validation evidence
 
-Updated: 2026-11-13. Local execution environment: Linux, Python 3.12.14,
+Initial validation: 2026-11-13. Local execution environment: Linux, Python 3.12.14,
 the environment's Zsh and ShellCheck 0.11.0. No test applied settings to the
 user's Mac, started runtimes or installed packages from the catalog.
 
@@ -58,14 +58,33 @@ user's Mac, started runtimes or installed packages from the catalog.
   to record publication, and repository content was translated into English.
 - The CI matrix was triggered. Check the PR's checks for the current result.
 
-## Pending
+## Release preparation update (2026-11-29)
 
-- Completion of the GitHub CI matrix.
-- Actual macOS Apple Silicon/Intel and PowerShell validation. CI includes
-  PowerShell parsing, but the executable was unavailable in the local environment.
-- Mac acceptance, including font selection, terminal profiles, applications,
-  permissions, any Docker runtime and restoration according to `ACCEPTANCE.md`.
-- Configuration/verification of GitHub branch protection rules.
+- PR #1 has merged into `develop`. Release PR #2 promotes implementation commit
+  `44fc3d9768fade822fa37540df77d30f140e6e3c`; release documentation is updated separately.
+- The release branch starts at that exact integration commit and preserves its
+  two-parent merge history. No squashed parallel implementation was introduced.
+- The push and PR CI matrices passed on Ubuntu, macOS Apple Silicon and macOS Intel:
+  [push run](https://github.com/abrioso/dotfiles-macos/actions/runs/46293285054),
+  [PR run](https://github.com/abrioso/dotfiles-macos/actions/runs/46293291415).
+  These runs include PowerShell parsing, not interactive PowerShell acceptance.
+- The owner confirmed physical acceptance on a real Mac; see the scope and
+  evidence limitations in [ACCEPTANCE.md](ACCEPTANCE.md).
+- A fresh hosted Linux run collected 56 tests: 55 passed, one native macOS test
+  skipped. Python grammar, JSON and Bash/POSIX checks passed; the validation script
+  then stopped because Zsh is unavailable. Local ShellCheck and PowerShell were
+  not run in that environment; use CI for those checks.
+- The active GitHub ruleset prevents default-branch deletion and force-push only.
+  It does not require PRs or CI and does not cover `develop`. No settings changed.
+
+## Remaining gates and limitations
+
+- Human review and merge authorization, release tagging/publication, and
+  reconciliation of release-only documentation commits into `develop`.
+- CI for any subsequent release head must be checked separately.
+- Acceptance on every optional module/runtime and both physical architectures
+  is not claimed. Detailed owner-run evidence was not supplied to the agent.
+- Stronger branch protections remain a separate governance task.
 
 No release tag has been created. These tests do not establish compatibility with
 all macOS systems or replace review and acceptance of the published commit.

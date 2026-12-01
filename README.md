@@ -5,11 +5,12 @@ Modular Mac configuration based on
 a toggle UI, preview before applying, backups and drift diagnostics.
 Uses Homebrew, Zsh and optional PowerShell with the same Oh My Posh theme.
 
-**Status:** initial implementation on `feature/initial-macos`, targeting `develop`.
-`main` contains only the repository seed. No release has been accepted on a
-physical Mac yet. The implementation is published in
-[PR #1 to develop](https://github.com/abrioso/dotfiles-macos/pull/1).
-Check that PR's validation results before merging; see [Gitflow](docs/GITFLOW.md).
+**Release workflow:** accepted releases are promoted to `main`; ongoing work
+integrates into `develop`. The owner confirmed physical Mac acceptance for the
+`v2026.11.1` implementation; see the [acceptance record](docs/ACCEPTANCE.md).
+The first release is tracked in [PR #2](https://github.com/abrioso/dotfiles-macos/pull/2).
+Acceptance does not itself mean that the release has been merged or tagged.
+See [Gitflow](docs/GITFLOW.md) for the publication process.
 
 ## Getting started
 
@@ -20,12 +21,12 @@ an explicit option. Intel may have additional package availability/support limit
 
 Keep Git repositories in `~/workspace`. If you received the delivery archive,
 extract it there and enter `~/workspace/dotfiles-macos`.
-To evaluate the published initial implementation:
+To install from the stable branch after the first release is merged into `main`:
 
 ```sh
 xcode-select --install  # Only if Command Line Tools are missing.
 mkdir -p ~/workspace && cd ~/workspace
-git clone --branch feature/initial-macos https://github.com/abrioso/dotfiles-macos.git
+git clone --branch main https://github.com/abrioso/dotfiles-macos.git
 cd dotfiles-macos
 ./setup-scripts/bootstrap.sh
 # If needed, review and run:

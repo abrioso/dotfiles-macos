@@ -1,3 +1,8 @@
+# Historical initial PR description
+
+This records the initial submission, not the current release status.
+For current acceptance evidence, see [ACCEPTANCE.md](ACCEPTANCE.md).
+
 Adds the macOS companion to dotfiles-windows, using its current develop branch
 as the functional reference. Users can save package/module selections with a
 toggle UI, preview a validated plan, apply the current checkout with backups,
@@ -13,7 +18,7 @@ included, with CI for Linux and macOS ARM/Intel. Tests cover preservation,
 idempotency, preflight failures, read-only plans, diagnostics and Gitflow guards.
 See docs/VALIDATION.md for the actual local results and remaining checks.
 
-Physical Mac acceptance remains pending. Homebrew packages are not version
+Physical Mac acceptance was pending at the initial submission. Homebrew packages are not version
 locked; partial package installations are not rolled back. Existing symlinked
 profiles and custom shell/XDG layouts require explicit integration. The manual
 rollback procedure preserves later user changes.
